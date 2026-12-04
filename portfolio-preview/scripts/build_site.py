@@ -13,7 +13,7 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/build_blog.py')], check=True
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir()
-for name in ('index.html', 'styles.css', 'blog.js', 'rws-logo.svg'):
+for name in ('index.html', 'styles.css', 'blog.js', 'rws-logo.svg', 'favicon.ico'):
     shutil.copy2(ROOT / name, OUT / name)
 for name in ('assets', 'blog', 'posts'):
     shutil.copytree(ROOT / name, OUT / name)

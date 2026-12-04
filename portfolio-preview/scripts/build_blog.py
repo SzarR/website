@@ -22,8 +22,9 @@ def page(title, description, content, prefix):
     soup = BeautifulSoup(head + '<main>' + content + '</main>' + tail, 'html.parser')
     soup.title.string = title + ' — Robert W. Szarek'
     soup.find('meta', attrs={'name': 'description'})['content'] = description
-    soup.find('link', rel='stylesheet')['href'] = prefix + 'styles.css?v=inter'
-    soup.find('link', rel='icon')['href'] = prefix + 'assets/favicon.svg?v=2'
+    soup.find('link', rel='stylesheet')['href'] = prefix + 'styles.css?v=manrope'
+    for icon in soup.find_all('link', rel='icon'):
+        icon['href'] = prefix + icon['href']
     soup.select_one('nav > a')['href'] = prefix + 'blog/'
     soup.select_one('nav > a')['aria-current'] = 'page'
     home = soup.new_tag('a', href=prefix)
