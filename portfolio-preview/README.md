@@ -34,6 +34,14 @@ The generator checks local links and image paths. `blog.js` handles filtering, U
 - Experience, project cards, and one research card using the supplied paper's title-page thumbnail.
 - Flighty artwork is an editable SVG in `assets/flighty.svg`.
 - Some project details and imagery remain placeholders; the résumé link still points to the existing résumé.
-- Footer version v0.1; last updated November 23, 2026.
+- Footer version v0.1; last updated December 4, 2026.
 
 Nothing in this directory has been deployed. Root-level preview screenshots are intentionally excluded from version control.
+
+## Production build
+
+```sh
+python portfolio-preview/scripts/build_site.py
+```
+
+This regenerates the blog and creates `dist/` containing only public pages and assets. It includes `CNAME`, `.nojekyll`, a themed 404 page, and redirects for old experience/gallery/Scorify entry points. Source Markdown, scripts, documentation, and review screenshots are excluded. See `PUBLISHING.md` at the repository root for the verified hosting configuration and launch steps.

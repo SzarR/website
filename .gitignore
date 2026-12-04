@@ -149,3 +149,6 @@ translate.py
 migrate.py
 consistency-report.md
 site/
+
+# Generated public portfolio artifact
+/dist/
